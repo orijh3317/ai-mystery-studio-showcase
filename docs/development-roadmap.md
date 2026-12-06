@@ -4,10 +4,10 @@
 | --- | --- |
 | Data-driven deterministic case engine | Initial implementation and regression testing completed |
 | Reception and audience permission contract | Design review passed |
-| Persistent storage and replay | Implementation pending |
-| NPC memory retrieval and source recall | Further implementation and validation required |
-| Beliefs, emotions and relationships | Planned |
-| Autonomous NPC interactions | Planned |
+| Persistent storage and replay | Isolated PostgreSQL prototype: conditional independent QA pass; product integration pending |
+| NPC memory retrieval and source recall | Local pilot completed; standalone mock projection independently tested; live validation pending |
+| Beliefs, emotions and relationships | Draft cognition design revised through QA |
+| Autonomous NPC interactions | Draft multi-turn scheduling design; implementation and latency validation pending |
 | Browser gameplay and release validation | Planned |
 
 No release date or model performance guarantee is claimed. The project prioritizes local development, controlled costs and incremental validation.
@@ -37,3 +37,12 @@ The reviewers agreed on all 96 scoring cells (12 responses × 8 criteria). Agree
 Structured memory is a candidate for further testing, not a proven superior representation. Re-exposure and input length differ between conditions, and four paired scenarios cannot support statistical generalization. Persistent memory, long-horizon recall, autonomous character interactions and integrated runtime isolation remain unvalidated by this pilot. The broader memory validation milestone remains open.
 
 The next research direction is to separate actual receipt of information, subjective belief, authorized retrieval and audience-specific disclosure, then evaluate these boundaries before expanding autonomous dialogue. This is planned work, not a claim of production readiness.
+
+## Engineering validation — 2026-12-07
+
+- Standalone memory projection candidate: independent mock QA passed, 37/37 direct tests and 210/210 candidate regression tests. The original engine passed 48/48 tests. The mock evaluated 16 samples across six axes, with no live model calls. These results do not establish semantic recall or production isolation.
+- Isolated PostgreSQL 17 prototype: 9/9 real-database tests and four additional diagnostic probes completed. Coverage included atomic commits, idempotent replay, concurrent sessions, rollback, restart and connection interruption. One diagnostic reproduced a limitation rather than demonstrating a defense. Independent approval was conditional on a narrow local operating scope; broader recovery and product integration remain open. A separate candidate passed 174/174 regression tests.
+- Cognition and autonomous dialogue: draft architecture revised following independent design criticism. Multi-turn conversations, off-screen interactions, bounded scheduling, player intervention and subjective state transitions are design goals, not shipped features.
+- Gameplay presentation: proposed data-driven diorama navigation, point-and-click room views and layered cinematic dialogue. Asset consistency, device compatibility and runtime integration remain untested.
+
+Test totals refer to separate pinned candidates and must not be added together. No release readiness is claimed.
