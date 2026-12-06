@@ -16,10 +16,23 @@ AI Mystery Studio is an independent game development project exploring free-form
 
 ## Development status
 
-Under active development. A deterministic case engine and regression fixtures exist. Independent review of the reception and audience-permission design has passed at the document level. Persistent memory, retrieval, model recall and autonomous behavior still require implementation or validation. This is not a released game.
+Under active development. A deterministic case engine and regression fixtures exist. Independent review of the reception and audience-permission design has passed at the document level. An isolated database prototype and a standalone memory-projection mock have undergone independent QA. Product integration, reliable long-term recall and autonomous behavior remain open. This is not a released game.
+
+## Research highlights — December 2026
+
+| Evidence | Result |
+| --- | --- |
+| Local LLM memory pilot | 18/18 calls completed; no retries or paid API calls |
+| Recall plus source attribution | History 2/4; structured JSON 3/4; natural-language projection 1/4 |
+| Independent blinded scoring | 96/96 scoring cells agreed; not an accuracy metric |
+| Standalone projection mock | 37/37 direct tests; 210/210 candidate regression tests |
+| Original engine regression | 48/48 tests passed |
+| PostgreSQL prototype | 9/9 real-database tests; conditional independent QA |
+
+The memory pilot is small and diagnostic, not proof of representation superiority. Mock tests are not live-model validation. Database QA is scoped to an isolated prototype. See [research results and limitations](docs/development-roadmap.md), [cognition research](docs/npc-memory.md) and [architecture](docs/architecture.md).
 
 ## Technology
 
-Python, JSON Schema, local Ollama inference. PostgreSQL is the proposed direction for persistent multi-user storage; implementation is pending.
+Python, JSON Schema, local Ollama inference. PostgreSQL 17, SQLAlchemy Core, psycopg and Alembic are used in an isolated persistence prototype; product integration is pending.
 
 This repository is a public project showcase, not the game source repository. Story spoilers, private implementation and internal test assets are intentionally excluded.
