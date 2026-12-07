@@ -46,3 +46,13 @@ The next research direction is to separate actual receipt of information, subjec
 - Gameplay presentation: proposed data-driven diorama navigation, point-and-click room views and layered cinematic dialogue. Asset consistency, device compatibility and runtime integration remain untested.
 
 Test totals refer to separate pinned candidates and must not be added together. No release readiness is claimed.
+
+## Observability and emergent-event research — 2026-12-07
+
+An independent design audit of the observability and emergent-event testing architecture passed after a second review. Ten findings from the first review were addressed; this is document-level QA, not runtime validation.
+
+The reviewed design separates authoritative state changes from diagnostic records, distinguishes model-reported rationales from engine-confirmed evidence, and represents causal dependencies separately from chronological order. A read-only developer observer is planned to trace character memory, beliefs, relationships, dialogue, proposed actions and committed events without influencing gameplay.
+
+Three experimental operations are distinguished: deterministic replay of committed events, model re-execution (which may produce different results), and isolated branching from a snapshot. The planned synthetic evaluation compares no player intervention, minimal intervention, repeated initial conditions and alternative player actions, with invariant checks throughout. An absence of emergent events is a valid outcome; scripted branches and dialogue-only variation do not count as evidence of emergence.
+
+The next step is staged integration with the cognition and scheduling architecture, followed by deterministic mock evaluation and separately bounded local-model probes. The observer, replay integration, branching and emergent-event simulations have not yet been implemented or executed under this design. No new inference results or production-readiness claims are made.
