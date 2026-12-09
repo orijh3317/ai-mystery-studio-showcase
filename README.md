@@ -16,7 +16,7 @@ AI Mystery Studio is an independent game development project exploring free-form
 
 ## Development status
 
-Under active development. A deterministic case engine and regression fixtures exist. Independent review of the reception and audience-permission design has passed at the document level. An isolated database prototype and a standalone memory-projection mock have undergone independent QA. Product integration, reliable long-term recall and autonomous behavior remain open. This is not a released game.
+Under active development. The deterministic case execution engine, recipient-scoped state projection and local HTTP API have been integrated and independently reviewed. Regression fixtures exist. Independent review of the reception and audience-permission design has passed at the document level. An isolated database prototype and a standalone memory-projection mock have undergone independent QA. Product integration, reliable long-term recall and autonomous behavior remain open. This is not a released game.
 
 ## Research highlights — December 2026
 
@@ -30,6 +30,12 @@ Under active development. A deterministic case engine and regression fixtures ex
 | PostgreSQL prototype | 9/9 real-database tests; conditional independent QA |
 
 The memory pilot is small and diagnostic, not proof of representation superiority. Mock tests are not live-model validation. Database QA is scoped to an isolated prototype. See [research results and limitations](docs/development-roadmap.md), [cognition research](docs/npc-memory.md) and [architecture](docs/architecture.md).
+
+## Integrated engine validation — 2026-12-09
+
+The merged engineering baseline passed 371/371 Studio offline regression tests and 48/48 legacy engine tests, as well as a case conversion check. Independent testing over actual local HTTP verified eight ending paths and two additional alternative paths, recipient and session isolation, and API error contracts. These are deterministic engineering results, not live-model or release validation.
+
+No live LLM calls were performed for this milestone. Client integration, long-horizon memory and autonomous NPC behavior remain open.
 
 ## Technology
 
