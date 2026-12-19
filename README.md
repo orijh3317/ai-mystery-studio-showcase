@@ -37,6 +37,22 @@ The merged engineering baseline passed 371/371 Studio offline regression tests a
 
 No live LLM calls were performed for this milestone. Client integration, long-horizon memory and autonomous NPC behavior remain open.
 
+## Live-model browser prototype — 2026-12-19
+
+A separate experimental browser runtime recorded three completed 36-turn sessions on December 17–18 using Gemini. These are documented local development measurements, not independently reproduced benchmarks or validation of the merged Studio engine.
+
+| Session | Model calls | Estimated inference cost | Recorded actions | Mean / p95 action wait |
+| --- | ---: | ---: | ---: | ---: |
+| A | 268 | $0.2477 | 72 | 1.25 s / 3.17 s |
+| B | 250 | $0.2404 | 70 | 1.32 s / 4.44 s |
+| C | 245 | $0.2234 | 69 | 1.19 s / 3.03 s |
+
+Costs are token-price estimates, not invoices. Action waits include actions that consume no game turns; they are not model-only latency measurements. Three sessions do not establish general reliability or narrative quality.
+
+A December 17 development snapshot reported 77 gameplay and 28 story tests passing. A separate December 19 mock-model validation reported 68 targeted tests and 28 selected regression tests passing, with one pre-existing selected-test failure excluded from those counts. Browser emulation was checked, but real-device validation and live-model validation of the latest changes remain open. These test counts refer to different snapshots and are not additive.
+
+The browser prototype is a separate experimental path; its repository integration is pending. Next steps are full regression on the integrated snapshot, independent live-play evaluation and progressive web app validation. No release-readiness claim is made.
+
 ## Technology
 
 Python, JSON Schema, local Ollama inference. PostgreSQL 17, SQLAlchemy Core, psycopg and Alembic are used in an isolated persistence prototype; product integration is pending.
