@@ -62,3 +62,18 @@ The next step is staged integration with the cognition and scheduling architectu
 The third revision of the autonomous cognition and dialogue design passed independent document-level QA. The review confirmed resolution of five previous blocking findings and five recommendations, with no recurrence of the 22 findings from the initial review in the static document comparison. Three further quality recommendations remain for technical refinement. This is a design milestone, not a runtime regression result.
 
 The design retains multi-turn NPC conversations and off-screen interactions, with bounded scheduling, explicit game-time semantics and atomic validation of proposed state changes. Integration with the observability architecture is under review. A small local technical probe is being prepared to measure structured-output reliability, request size, latency and cancellation behavior before fixing runtime budgets. The integrated revision and probe are not yet independently cleared for execution; no new model calls or performance measurements are claimed.
+
+## Offline inference preflight — records consolidated 2026-12-19
+
+An isolated technical preflight candidate was preserved in the December 19 repository consolidation. It uses synthetic inputs and deterministic simulation to prepare controlled experiments on structured outputs, token accounting, cancellation and bounded inference scheduling.
+
+| Recorded validation | Result |
+| --- | --- |
+| Earlier candidate, independent QA | 16/16 mock tests, 173/173 Studio regression tests and 48/48 legacy tests reproduced |
+| Revised candidate, developer-reported | 19/19 mock tests, 173/173 Studio regression tests and 48/48 legacy tests passed |
+| Simulated transport cases | 32; no real inference requests |
+| Offline rendered-input measurement | 18 distinct rendered inputs across 32 cases; 105–3,070 tokens |
+
+The earlier candidate received conditional independent approval for offline preparation only. Independent QA of the revised candidate is not established. Offline token counts were measured using a local tokenizer, not the inference server. Simulated cancellation and scheduling events do not demonstrate real server behavior, model quality or production reliability. The test totals belong to separate historical snapshots and are not additive; the consolidation did not establish a new full-regression result.
+
+Live execution remains on hold. Next steps are independent reproduction of the revised candidate, validation of server-side token accounting and observable completion, and confirmation of bounded resource use before any controlled live-model experiment.
