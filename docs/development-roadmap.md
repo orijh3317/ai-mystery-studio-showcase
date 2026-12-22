@@ -70,13 +70,13 @@ An isolated technical preflight candidate was preserved in the December 19 repos
 | Recorded validation | Result |
 | --- | --- |
 | Earlier candidate, independent QA | 16/16 mock tests, 173/173 Studio regression tests and 48/48 legacy tests reproduced |
-| Revised candidate, developer-reported | 19/19 mock tests, 173/173 Studio regression tests and 48/48 legacy tests passed |
+| Revised candidate, independent QA reproduced | 19/19 mock tests, 173/173 Studio regression tests and 48/48 legacy tests passed |
 | Simulated transport cases | 32; no real inference requests |
 | Offline rendered-input measurement | 18 distinct rendered inputs across 32 cases; 105–3,070 tokens |
 
-The earlier candidate received conditional independent approval for offline preparation only. Independent QA of the revised candidate is not established. Offline token counts were measured using a local tokenizer, not the inference server. Simulated cancellation and scheduling events do not demonstrate real server behavior, model quality or production reliability. The test totals belong to separate historical snapshots and are not additive; the consolidation did not establish a new full-regression result.
+The earlier candidate received conditional independent approval for offline preparation only. A separate independent QA record for the revised, pinned candidate confirms a pass within the mock and static-counting scope, with six non-blocking follow-up recommendations. This updates the previously reported developer-only result. Offline token counts were measured using a local tokenizer, not the inference server. Simulated cancellation and scheduling events do not demonstrate real server behavior, model quality or production reliability. The test totals belong to separate historical snapshots and are not additive; the consolidation did not establish a new full-regression result.
 
-Live execution remains on hold. Next steps are independent reproduction of the revised candidate, validation of server-side token accounting and observable completion, and confirmation of bounded resource use before any controlled live-model experiment.
+Live execution remains on hold. Next steps are validation of server-side token accounting and observable completion, and confirmation of bounded resource use before any controlled live-model experiment. The independent offline pass is not approval for live execution.
 
 ## NPC evaluation adapter — offline transport and review workflow (records consolidated 2026-12-19)
 
