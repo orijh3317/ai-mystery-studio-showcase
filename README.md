@@ -81,6 +81,16 @@ A December 8 standalone cognition prototype implemented per-character memory and
 
 The December 19 consolidation preserved these candidates in the development repository and checked Python syntax and change hygiene, but did not rerun the full test suite or perform inference. Next steps are independent regression on the consolidated baseline, followed by bounded live-model evaluation and product integration validation.
 
+## Case-package portability and proof-path QA — 2026-12-06 to 2026-12-10
+
+A second internal playable package was integrated into the shared deterministic engine and case catalog on December 10. It reused the existing schema and preserved the earlier case packages. This is evidence of data-driven case integration, not a claim of a finished game.
+
+- A December 6 independent, document-level QA review resolved all nine findings from the preceding round and independently reproduced 32/32 subset checks for proof-path consistency. The draft passed document-correction QA only; domain assumptions, runtime behavior and player experience were still unverified at that checkpoint.
+- The December 9 implementation report records 16/16 targeted automated playtests, covering ten ending paths, alternative proof combinations and compatibility checks, plus 15/15 HTTP API tests and 48/48 legacy engine tests.
+- A subsequent integration-candidate run recorded 377 passing tests and 10 setup errors attributed in the report to the isolated checkout's test-fixture discovery. This was not a clean full-suite pass; a clean rerun on the merged baseline remains unverified.
+
+These historical results come from different snapshots and are not additive. The implementation tests were developer-reported, not independently reproduced for this showcase. Live-model play, independent runtime QA and human playtesting were outside the scope of these results. Next steps are a clean full regression and independent evaluation of the case in the autonomous NPC runtime.
+
 ## Technology
 
 Python, JSON Schema, local Ollama inference. PostgreSQL 17, SQLAlchemy Core, psycopg and Alembic are used in an isolated persistence prototype; product integration is pending.
