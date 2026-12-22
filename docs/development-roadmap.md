@@ -97,3 +97,11 @@ Separate from the inference preflight above, an experimental local-model evaluat
 The revised candidate also completed 16 simulated HTTP generation requests, 32 staged review decisions and 32 blinded-review records. These used synthetic inputs and mock responses, not a language model or human quality judgments. The default live-execution entry point remained on hold. No real inference-server requests, model generations or external API calls were made in this validation.
 
 The revised results are developer-reported follow-up checks after independent QA feedback, not a final independent QA pass. These are separate historical snapshots; their test counts are not additive and do not establish a fresh regression result for the consolidated repository. Independent reproduction of the revised candidate, live-host validation and semantic recall and persona assessment remain next steps. The live memory acceptance milestone remains blocked.
+
+## Durable event receipts and audience-aware replay — design QA (records consolidated 2026-12-19)
+
+Two separate independent document reviews are recorded. The revised reception and audience-permission contract resolved two required findings and two recommendations from its earlier conditional review. The subsequent detailed persistence and replay design passed all eight predefined review criteria, with zero required corrections.
+
+The reviewed architecture separates committed game events, delivery receipts, subjective beliefs and disclosure authorization. Its design goals include atomic persistence, idempotent replay, authorization-aware response projection, recovery semantics and compatibility with existing regression fixtures.
+
+These are design-level findings, not eight runtime tests. They do not establish production durability, recovery performance, authorization isolation or live-model correctness. The separate database prototype has its own narrower validation scope. Integrated implementation and independent fault-injection and recovery tests remain future work.
