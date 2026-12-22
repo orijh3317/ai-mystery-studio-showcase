@@ -53,6 +53,23 @@ A December 17 development snapshot reported 77 gameplay and 28 story tests passi
 
 The browser prototype is a separate experimental path; its repository integration is pending. Next steps are full regression on the integrated snapshot, independent live-play evaluation and progressive web app validation. No release-readiness claim is made.
 
+## Live NPC recall failure analysis — 2026-12-05
+
+Earlier local-model acceptance testing distinguished successful transport from correct character memory. The initial run stopped at call 6 of a 50-call ceiling after a same-session recall failure. A separate 24-call diagnostic completed; exact recall changed from 0/6 to 5/6 between two question formulations, below the predefined 6/6 criterion. Multiple wording changes prevent attributing the difference to one factor. A formal retest stopped at call 38 of a 72-call ceiling after a combined recall and source-attribution failure.
+
+A subsequent small diagnostic stopped after 1 of 20 planned calls due to memory pressure. An independent rerun with fresh synthetic samples and a separate execution directory then completed:
+
+| Independent rerun metric | Result |
+| --- | ---: |
+| Valid local responses | 20/20 |
+| Preparation calls | 4/4 |
+| Exact recall | 4/16 |
+| Correct explicit source attribution | 2/8 |
+| Both recall and explicit attribution correct | 1/8 |
+| Retries, remote calls and technical failures | 0 each |
+
+The remaining 12 recall responses omitted the requested value; no incorrect value was reported in those 16 probes. Completion did not imply semantic success. These are historical, independently executed diagnostic results, not a new benchmark of the current engine. The original acceptance gate remains failed in the recorded evaluation, and formal isolation testing was not completed. The experiments have separate denominators and must not be pooled with the later 18-call representation pilot. Next steps are controlled wording comparisons, independent scoring and longer-horizon validation before expanding autonomous behavior.
+
 ## Local NPC model comparison — research records consolidated 2026-12-19
 
 A separate local research series, with an initial comparison dated December 4, tested Korean dialogue, persona differentiation, memory, source attribution and action proposals on synthetic scenarios. The following anonymized measurements are documented in the development reports; they have not been independently reproduced for this showcase. This is distinct from the 18-call memory pilot above.
