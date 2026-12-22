@@ -53,6 +53,24 @@ A December 17 development snapshot reported 77 gameplay and 28 story tests passi
 
 The browser prototype is a separate experimental path; its repository integration is pending. Next steps are full regression on the integrated snapshot, independent live-play evaluation and progressive web app validation. No release-readiness claim is made.
 
+## Local NPC model comparison — research records consolidated 2026-12-19
+
+A separate local research series, with an initial comparison dated December 4, tested Korean dialogue, persona differentiation, memory, source attribution and action proposals on synthetic scenarios. The following anonymized measurements are documented in the development reports; they have not been independently reproduced for this showcase. This is distinct from the 18-call memory pilot above.
+
+| Local candidate | Warm short-response median (20 samples) | Median time to first token (19 samples) | Three serial NPC calls (one example) |
+| --- | ---: | ---: | ---: |
+| A — 35B class | 1.347 s | 0.297 s | 6.293 s |
+| B — 12B class | 1.921 s | 0.169 s | 5.902 s |
+| C — 1.2B research control | 0.290 s | 0.025 s | 0.687 s |
+
+All used an 8,192-token context on a local 48 GB unified-memory system. Runtime, quantization, templates and cache conditions differed; the figures are not a controlled model-speed ranking and exclude end-to-end game latency.
+
+- In a separate three-item memory comparison, candidates A and B each recalled all three identifiers and their meanings in all three context representations. Source attribution still varied; the sample does not demonstrate a recall advantage for any representation.
+- A later set of 16 synthetic psychological-dialogue responses per candidate ended at the output-length limit in 11/16 cases for A and 9/16 for B. A separate 24B-class candidate completed all 16 responses without that termination reason, but still exhibited reasoning and action-validation failures.
+- The fast research control showed weak persona differentiation. Across the study, valid output syntax did not guarantee factually grounded or authorized actions. No model proposals were applied to the game world in this experiment.
+
+These are scoped research observations, not an independent QA pass, a model-quality leaderboard or a release-model selection. Some baseline measurements were reused from an earlier local experiment; raw measurement logs were not included in the consolidated repository records. No new inference or full regression was run as part of the December 19 consolidation. Next steps are repeated controlled comparisons, blinded human evaluation, longer-horizon tests and separate engine-side validation of proposed actions.
+
 ## Technology
 
 Python, JSON Schema, local Ollama inference. PostgreSQL 17, SQLAlchemy Core, psycopg and Alembic are used in an isolated persistence prototype; product integration is pending.
