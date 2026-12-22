@@ -49,6 +49,8 @@ A separate experimental browser runtime recorded three completed 36-turn session
 
 Costs are token-price estimates, not invoices. Action waits include actions that consume no game turns; they are not model-only latency measurements. Three sessions do not establish general reliability or narrative quality.
 
+A separate scripted-player live-model run on December 16 completed 36 turns, with 250 recorded model calls, an estimated inference cost of $0.2350, and mean / p95 / maximum player-turn waits of 1.9 / 4.0 / 8.4 seconds. Cumulative model-call time was 5.2 minutes, not total session wall-clock time. This developer-reported measurement predates repository integration and uses a different code snapshot and timing protocol from the browser sessions above; it is not directly comparable and has not been independently reproduced. Historical call counts do not establish the number of HTTP attempts including retries. No new inference, regression or gameplay-quality validation is claimed for the subsequent reliability candidate.
+
 A December 17 development snapshot reported 77 gameplay and 28 story tests passing. A separate December 19 mock-model validation reported 68 targeted tests and 28 selected regression tests passing, with one pre-existing selected-test failure excluded from those counts. Browser emulation was checked, but real-device validation and live-model validation of the latest changes remain open. These test counts refer to different snapshots and are not additive.
 
 The browser prototype is a separate experimental path; its repository integration is pending. Next steps are full regression on the integrated snapshot, independent live-play evaluation and progressive web app validation. No release-readiness claim is made.
