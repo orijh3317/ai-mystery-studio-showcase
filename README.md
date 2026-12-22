@@ -71,6 +71,16 @@ All used an 8,192-token context on a local 48 GB unified-memory system. Runtime,
 
 These are scoped research observations, not an independent QA pass, a model-quality leaderboard or a release-model selection. Some baseline measurements were reused from an earlier local experiment; raw measurement logs were not included in the consolidated repository records. No new inference or full regression was run as part of the December 19 consolidation. Next steps are repeated controlled comparisons, blinded human evaluation, longer-horizon tests and separate engine-side validation of proposed actions.
 
+## Autonomous NPC cognition — offline candidates (records consolidated 2026-12-19)
+
+A December 8 standalone cognition prototype implemented per-character memory and subjective state, information propagation, autonomous multi-turn interaction and engine-validated action proposals. A deterministic mock adapter, not a language model, drove the synthetic scenarios.
+
+- The standalone candidate passed 10/10 targeted tests and 359/359 Studio offline regression tests. The scenarios covered player-free interaction, a zero-event control, minimal player intervention, repeatability, variation and bounded execution.
+- A December 9 follow-up integration candidate explored a shared authoritative game state for player and NPC actions. Its development report records 432/432 Studio and 48/48 legacy regression tests passing in a temporary integrated snapshot, with no exclusions or skips.
+- These are developer-reported results for separate historical snapshots; the totals are not additive and have not been independently reproduced for this showcase. Neither milestone demonstrates live-model autonomy, narrative quality or release readiness.
+
+The December 19 consolidation preserved these candidates in the development repository and checked Python syntax and change hygiene, but did not rerun the full test suite or perform inference. Next steps are independent regression on the consolidated baseline, followed by bounded live-model evaluation and product integration validation.
+
 ## Technology
 
 Python, JSON Schema, local Ollama inference. PostgreSQL 17, SQLAlchemy Core, psycopg and Alembic are used in an isolated persistence prototype; product integration is pending.
