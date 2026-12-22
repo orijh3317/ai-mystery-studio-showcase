@@ -32,6 +32,12 @@ The reviewers agreed on all 96 scoring cells (12 responses × 8 criteria). Agree
 - Total experiment wall-clock time was 3 minutes 54 seconds, including review and orchestration; this is not a per-response inference benchmark.
 - With a verified single inference slot and an 8,192-token context, minimum observed available memory was 12.48 GiB, with no increase in swap during the run.
 
+### Independent evaluation-harness QA
+
+The December 6 preparation report records two independent reviewers reproducing 75/75 offline harness tests, with no failures, errors or skips. The reviewers also checked simulated end-to-end transport, bounded resource monitoring, failure handling without automatic retries, and a rehearsal of the blinded evaluation workflow. Three earlier QA findings were resolved within this preparation scope.
+
+In the subsequent live pilot described above, both reviewers cleared all 18 sequential response gates (36 reviewer decisions in total). They then independently scored the 12 shuffled comparison responses before the experimental condition mapping was revealed. This is additional evidence about the evaluation process, not a separate inference run or a new model-accuracy result. The 75-test result belongs to the historical preparation harness, not the consolidated game engine. Broader memory acceptance, long-horizon behavior and integrated runtime validation remain open.
+
 ### Interpretation and next steps
 
 Structured memory is a candidate for further testing, not a proven superior representation. Re-exposure and input length differ between conditions, and four paired scenarios cannot support statistical generalization. Persistent memory, long-horizon recall, autonomous character interactions and integrated runtime isolation remain unvalidated by this pilot. The broader memory validation milestone remains open.
