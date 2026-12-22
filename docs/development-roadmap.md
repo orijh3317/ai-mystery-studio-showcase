@@ -77,3 +77,17 @@ An isolated technical preflight candidate was preserved in the December 19 repos
 The earlier candidate received conditional independent approval for offline preparation only. Independent QA of the revised candidate is not established. Offline token counts were measured using a local tokenizer, not the inference server. Simulated cancellation and scheduling events do not demonstrate real server behavior, model quality or production reliability. The test totals belong to separate historical snapshots and are not additive; the consolidation did not establish a new full-regression result.
 
 Live execution remains on hold. Next steps are independent reproduction of the revised candidate, validation of server-side token accounting and observable completion, and confirmation of bounded resource use before any controlled live-model experiment.
+
+## NPC evaluation adapter — offline transport and review workflow (records consolidated 2026-12-19)
+
+Separate from the inference preflight above, an experimental local-model evaluation adapter extends the standalone memory-projection mock with simulated HTTP transport, bounded execution and staged reviewer decisions. The historical development report records the following results:
+
+| Validation | Initial adapter candidate | Revised adapter candidate |
+| --- | ---: | ---: |
+| Combined targeted adapter and projection tests | 74/74 | 80/80 |
+| Studio offline regression | 247/247 | 253/253 |
+| Legacy engine regression | 48/48 | 48/48 |
+
+The revised candidate also completed 16 simulated HTTP generation requests, 32 staged review decisions and 32 blinded-review records. These used synthetic inputs and mock responses, not a language model or human quality judgments. The default live-execution entry point remained on hold. No real inference-server requests, model generations or external API calls were made in this validation.
+
+The revised results are developer-reported follow-up checks after independent QA feedback, not a final independent QA pass. These are separate historical snapshots; their test counts are not additive and do not establish a fresh regression result for the consolidated repository. Independent reproduction of the revised candidate, live-host validation and semantic recall and persona assessment remain next steps. The live memory acceptance milestone remains blocked.
