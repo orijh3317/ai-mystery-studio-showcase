@@ -59,6 +59,8 @@ The browser prototype is a separate experimental path; its repository integratio
 
 Earlier local-model acceptance testing distinguished successful transport from correct character memory. The initial run stopped at call 6 of a 50-call ceiling after a same-session recall failure. A separate 24-call diagnostic completed; exact recall changed from 0/6 to 5/6 between two question formulations, below the predefined 6/6 criterion. Multiple wording changes prevent attributing the difference to one factor. A formal retest stopped at call 38 of a 72-call ceiling after a combined recall and source-attribution failure.
 
+Within the 38-call formal retest, an independent reviewer separately scored three six-response conditions. The unmodified earlier question achieved both exact recall and explicit source attribution in 0/6 responses. In two modified-question conditions, exact recall was 3/6 and 6/6 respectively, but the combined criterion was only 1/6 in each. In the latter condition, five responses recalled the requested value without explicitly attributing its source. This illustrates why recall alone is insufficient as a memory acceptance metric; an omitted attribution is not evidence that the model internally misidentified the source. The conditions do not isolate a causal factor, and these historical results do not overturn the failed acceptance gate or establish session isolation.
+
 A subsequent small diagnostic stopped after 1 of 20 planned calls due to memory pressure. An independent rerun with fresh synthetic samples and a separate execution directory then completed:
 
 | Independent rerun metric | Result |
