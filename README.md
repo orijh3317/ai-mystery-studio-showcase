@@ -53,7 +53,15 @@ A separate scripted-player live-model run on December 16 completed 36 turns, wit
 
 A December 17 development snapshot reported 77 gameplay and 28 story tests passing. A separate December 19 mock-model validation reported 68 targeted tests and 28 selected regression tests passing, with one pre-existing selected-test failure excluded from those counts. Browser emulation was checked, but real-device validation and live-model validation of the latest changes remain open. These test counts refer to different snapshots and are not additive.
 
-The browser prototype is a separate experimental path; its repository integration is pending. Next steps are full regression on the integrated snapshot, independent live-play evaluation and progressive web app validation. No release-readiness claim is made.
+At the December 19 checkpoint, the browser prototype was a separate experimental path and repository integration was pending. The subsequent consolidation is described below.
+
+## Browser gameplay consolidation — 2026-12-23
+
+The experimental browser runtime was merged into the development repository, bringing together a shared game-rule layer, interchangeable model backends, cinematic presentation and loading of the canonical case package. Repository integration is distinct from deployment or validation of a production-ready game.
+
+The integration report records 507 passing mock-game checks and 509 passing Studio regression checks, as well as targeted Chrome checks for presentation and evidence interactions. These are developer-reported results; the counts are not additive and were not independently rerun for this showcase. Automated code review completed with findings still open, so this is not an independent QA pass. No live inference or deployment was performed for this integration milestone.
+
+Next steps are review follow-up, independent regression and live-play evaluation, and progressive web app and real-device validation. No claim of model quality, production reliability or release readiness is made.
 
 ## Live NPC recall failure analysis — 2026-12-05
 
