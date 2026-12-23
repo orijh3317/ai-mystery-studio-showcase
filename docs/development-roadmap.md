@@ -107,3 +107,11 @@ Two separate independent document reviews are recorded. The revised reception an
 The reviewed architecture separates committed game events, delivery receipts, subjective beliefs and disclosure authorization. Its design goals include atomic persistence, idempotent replay, authorization-aware response projection, recovery semantics and compatibility with existing regression fixtures.
 
 These are design-level findings, not eight runtime tests. They do not establish production durability, recovery performance, authorization isolation or live-model correctness. The separate database prototype has its own narrower validation scope. Integrated implementation and independent fault-injection and recovery tests remain future work.
+
+## Deterministic NPC information-transfer QA — historical 2026-12-05 checkpoint
+
+A separate independent offline QA run exercised the early deterministic NPC transfer mock using synthetic fixtures and existing engine tests. All seven selected test nodes passed (zero failures, errors or skips); the report decomposes those tests into 16 passing scenario checks. The 16 checks are not 16 separately executed tests.
+
+Within that limited fixture scope, the review covered recipient and session separation, preservation of information provenance, authorization of predefined statements, idempotent request replay, and atomic rejection of invalid proposals. No local or remote model calls were made, and no source or fixture changes were required for the review.
+
+This was a scoped historical regression check, not a full-suite run or validation of the current integrated engine. The broader NPC cognition evaluation remained conditional: free-form semantic recall, long-horizon memory and integrated runtime behavior were not established by this mock. Those capabilities require separate validation. The result does not change the failed live-memory acceptance gate or establish production isolation.
