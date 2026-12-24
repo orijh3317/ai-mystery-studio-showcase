@@ -63,6 +63,21 @@ The integration report records 507 passing mock-game checks and 509 passing Stud
 
 Next steps are review follow-up, independent regression and live-play evaluation, and progressive web app and real-device validation. No claim of model quality, production reliability or release readiness is made.
 
+## Relationship-aware NPC reactions and browser regression — 2026-12-24
+
+The default browser runtime now integrates relationship-sensitive character reactions, observation-aware NPC decisions, updated mobile cinematic staging and consistent evidence custody. The integration report confirms that the canonical case data, earlier case revision and original schema fingerprints were preserved. This is a merged implementation milestone, not a release.
+
+| Developer-reported validation | Result |
+| --- | --- |
+| Browser-game Python suite | 528 checks passed, with 126 subordinate checks also passing |
+| Browser presentation and evidence custody | 25 scene checks and a separate custody check passed; all 10 execution batches completed |
+| Studio direct regression | 509 passed |
+| Separate offline regression runner | 508 passed, 1 failed; the report attributes the interruption-recovery failure to a subprocess execution restriction |
+
+These counts describe different suites and execution modes and must not be added together. The separate runner was not a clean pass. Two development playthroughs compared different NPC observation histories, and a recorded session was replayed at a mobile-sized browser viewport to check presentation. This does not establish general model quality or physical-device compatibility.
+
+An automated code review of the integrated candidate completed with no reported findings; a second automated review did not complete after the change was merged. The reviewed candidate and merged repository have the same tree. This is not an independent runtime QA pass or a dedicated security review. Next steps include reproducing the regression under unrestricted test conditions, independent gameplay and model-quality evaluation, real-device Safari testing and verification of commercial-use rights for media assets. Production deployment and release readiness are not established.
+
 ## Live NPC recall failure analysis — 2026-12-05
 
 Earlier local-model acceptance testing distinguished successful transport from correct character memory. The initial run stopped at call 6 of a 50-call ceiling after a same-session recall failure. A separate 24-call diagnostic completed; exact recall changed from 0/6 to 5/6 between two question formulations, below the predefined 6/6 criterion. Multiple wording changes prevent attributing the difference to one factor. A formal retest stopped at call 38 of a 72-call ceiling after a combined recall and source-attribution failure.
