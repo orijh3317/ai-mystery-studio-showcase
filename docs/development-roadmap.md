@@ -115,3 +115,16 @@ A separate independent offline QA run exercised the early deterministic NPC tran
 Within that limited fixture scope, the review covered recipient and session separation, preservation of information provenance, authorization of predefined statements, idempotent request replay, and atomic rejection of invalid proposals. No local or remote model calls were made, and no source or fixture changes were required for the review.
 
 This was a scoped historical regression check, not a full-suite run or validation of the current integrated engine. The broader NPC cognition evaluation remained conditional: free-form semantic recall, long-horizon memory and integrated runtime behavior were not established by this mock. Those capabilities require separate validation. The result does not change the failed live-memory acceptance gate or establish production isolation.
+
+## Local inference runtime compatibility — historical 2026-12-04 checkpoint
+
+A separate developer-led experiment evaluated an alternative local inference runtime on Apple Silicon as a candidate for NPC research. The source build, small synthetic Metal fixture, local HTTP interfaces, streaming and model unloading were exercised. The fixture used random weights, not a production language model.
+
+| Recorded validation | Result |
+| --- | --- |
+| Initial core test suite | 102 passed, 3 skipped, 1 failed; the failed loopback test passed on a separate permission-adjusted rerun |
+| Device test suite | 32 passed, 5 skipped, 1 failed (test hostname resolution) |
+
+The skipped checks concerned Vulkan. The separate local HTTP experiment succeeded, but it does not turn the device suite into a clean pass. Native structured-output requests were also rejected in the tested runtime configuration. A full 35B-class model comparison was not completed, and larger models were not executed. These historical results are developer-reported, not independent QA or a new regression of the current game.
+
+The alternative runtime was retained as a research candidate rather than integrated into the NPC evaluation path. Next steps are controlled full-model comparisons, structured-output compatibility checks, and engine-side semantic validation before adopting another backend. No throughput, Korean dialogue quality, long-session stability or release-readiness claim is made for this alternative runtime.
