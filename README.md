@@ -78,6 +78,22 @@ These counts describe different suites and execution modes and must not be added
 
 An automated code review of the integrated candidate completed with no reported findings; a second automated review did not complete after the change was merged. The reviewed candidate and merged repository have the same tree. This is not an independent runtime QA pass or a dedicated security review. Next steps include reproducing the regression under unrestricted test conditions, independent gameplay and model-quality evaluation, real-device Safari testing and verification of commercial-use rights for media assets. Production deployment and release readiness are not established.
 
+## Browser interaction and NPC observability — 2026-12-27
+
+Two successive changes were merged into the browser gameplay development baseline. The first refined cinematic transitions, evidence transfer and submission, and character reactions while preserving the canonical case data.
+
+| Developer-reported validation of the interaction candidate | Result |
+| --- | --- |
+| Python gameplay checks | 886 passed, with 199 subordinate checks also passing |
+| Browser presentation | 37 scene checks passed |
+| Evidence handling and submission UI | Passed, including submission at three viewport sizes |
+
+The counts refer to the interaction candidate before the observation-journal integration and are not additive. They have not been independently reproduced for this showcase. A development playthrough reached an ending while the code was being refined; it was not a frozen-build blind playtest. Real-device and paid-model retesting were not performed for this milestone.
+
+The second change introduced a local, model-independent NPC observation journal for new browser and command-line sessions. It records character state, newly acquired memory and event provenance for developer analysis, separately from player-facing records. It distinguishes engine-managed state from emotional expressions in dialogue and does not feed its observations back into model context or game decisions. The development report records targeted regression checks for browser initialization and separation from player-facing logs. Recording is best-effort: a write failure should not interrupt gameplay, and missed observations may not be recoverable. Private journal contents are not published.
+
+Automated code review completed with no reported findings for both reviewed candidates; a second review service did not complete after the changes were merged. This is not independent runtime QA or a dedicated security review. No fresh full-suite result is claimed for the combined baseline. Next steps are independent regression on that baseline, controlled live-model evaluation and real-device testing. Neither the observation journal nor the presentation checks establish emergent behavior, long-term recall accuracy or release readiness.
+
 ## Live NPC recall failure analysis — 2026-12-05
 
 Earlier local-model acceptance testing distinguished successful transport from correct character memory. The initial run stopped at call 6 of a 50-call ceiling after a same-session recall failure. A separate 24-call diagnostic completed; exact recall changed from 0/6 to 5/6 between two question formulations, below the predefined 6/6 criterion. Multiple wording changes prevent attributing the difference to one factor. A formal retest stopped at call 38 of a 72-call ceiling after a combined recall and source-attribution failure.
