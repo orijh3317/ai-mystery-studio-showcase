@@ -128,3 +128,11 @@ A separate developer-led experiment evaluated an alternative local inference run
 The skipped checks concerned Vulkan. The separate local HTTP experiment succeeded, but it does not turn the device suite into a clean pass. Native structured-output requests were also rejected in the tested runtime configuration. A full 35B-class model comparison was not completed, and larger models were not executed. These historical results are developer-reported, not independent QA or a new regression of the current game.
 
 The alternative runtime was retained as a research candidate rather than integrated into the NPC evaluation path. Next steps are controlled full-model comparisons, structured-output compatibility checks, and engine-side semantic validation before adopting another backend. No throughput, Korean dialogue quality, long-session stability or release-readiness claim is made for this alternative runtime.
+
+## Deterministic transition engine — historical 2026-12-04 integration
+
+An early versioned case-runtime milestone separated the new dynamic transition engine from the legacy execution path. The merged candidate introduced declarative state and relationship changes, evidence lifecycle management, bounded event scheduling, revision-pinned sessions and atomic request replay. NPC proposals used a deterministic mock rather than a language model.
+
+The development report records 173/173 Studio regression tests (up from an 88-test baseline) and 48/48 legacy tests passing, with no failures, errors, skips or exclusions. Four final regression tests covered revision round-trip compatibility, retry and replay after a response-generation failure, and two types of conflicting event transitions that must roll back. One compatibility test failed before the correction and passed afterward. Case conversion and protected baseline fingerprint checks also passed.
+
+A separate final code review accepted the corrected candidate, but did not independently execute its tests. This is historical, developer-reported evidence from the merged in-memory runtime milestone, not a new full-suite run or a dedicated security assessment. Live inference, browser play, durable recovery and full ending reachability were outside that milestone's validation scope. The later engine and browser milestones have separate validation records; their test counts are not additive.
