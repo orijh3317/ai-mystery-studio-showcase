@@ -1,18 +1,10 @@
-# NPC memory research
+# NPC memory and information provenance
 
-## Initial experimental approach
+[Home](../README.md) · [Model evaluation](model-evaluation.md)
 
-```mermaid
-flowchart TD
- A[Player dialogue] --> B[Persona and conversation history]
- B --> C[LLM]
- C --> D[NPC response]
- D --> B
-```
+## Research problem
 
-Early experiments exposed difficulties with recalling information and attributing its source. Conversation history alone is not an independent memory system.
-
-## Proposed approach
+Conversation history alone is not independent character memory. A character may receive a statement without believing it; observation of a statement is not observation of the event it describes. Knowledge and authorization to disclose it are also different.
 
 ```mermaid
 flowchart TD
@@ -28,26 +20,15 @@ flowchart TD
  J --> B
 ```
 
-Receiving a claim does not mean believing it. Observing a statement is distinct from directly observing the event described. Knowledge and permission to disclose it are separate. The proposed memory structure has not yet demonstrated reliable model recall.
+Conceptual design, not proof that every step is fully integrated. A standalone deterministic projection prototype passed 37 direct tests and 210 candidate regression tests with independent mock QA. It evaluated 16 samples across six axes, distinguishing delivered dialogue from proposals and keeping evaluation answers out of model inputs. No live inference was performed in this prototype evaluation.
 
-## Experimental evidence and implementation progress
+## Evidence and status
 
-See the [local memory representation pilot](development-roadmap.md#memory-representation-and-source-attribution) for paired recall and source-attribution results, including failures and limitations.
+- A local memory representation pilot compared history, JSON and natural-language projection using four paired scenarios. Results and exact denominators are in [model evaluation](model-evaluation.md).
+- Historical acceptance experiments exposed recall and explicit source attribution failures. Successful response transport did not establish semantic correctness.
+- The browser baseline integrates relationship-aware reactions and hybrid NPC decisions. The standalone cognition prototype used Mock data; live-model autonomy and robust long-term memory remain unproven.
+- Design reviews of reception, persistence, cognition and scheduling have passed within their stated document-level scope. Runtime guarantees do not follow from design QA.
 
-A standalone deterministic projection prototype subsequently passed independent mock QA: 37 direct tests, 16 evaluation samples across six axes and 210 candidate regression tests. It separates receipt, retrieval, authorization, model context and validated delivery. The evaluation separates actual delivered dialogue from proposed output and keeps scoring material outside model inputs. No live model calls were made in this mock validation; semantic recall and disclosure behavior still require live evaluation.
+Next: pin a synthetic scenario and test recollection, source attribution, cross-character knowledge boundaries, persona consistency and meaningful authorized behavior with a controlled live model and blinded scoring. Do not pool different snapshots or denominators.
 
-## Cognition design under review
-
-```mermaid
-flowchart LR
- R[Received experience] --> B[Subjective belief]
- B --> E[Emotion]
- E --> L[Relationships]
- L --> G[Goals]
- G --> J[Judgment]
- J --> A[Proposed action]
- A --> V[Engine validation]
- V --> R
-```
-
-The design distinguishes remembering a statement, believing it and choosing to reveal it. NPCs may disagree or conceal information without changing objective world facts. Multi-turn interactions and off-screen scenes are planned. The cognition loop and scheduling policies remain draft designs, with implementation and performance validation outstanding.
+[Original NPC memory research record](archive/2026-12-30/docs/npc-memory.md) · [Historical research and QA](archive/2026-12-30/docs/development-roadmap.md)
