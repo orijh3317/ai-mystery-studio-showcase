@@ -96,6 +96,21 @@ The second change introduced a local, model-independent NPC observation journal 
 
 Automated code review completed with no reported findings for both reviewed candidates; a second review service did not complete after the changes were merged. This is not independent runtime QA or a dedicated security review. No fresh full-suite result is claimed for the combined baseline. Next steps are independent regression on that baseline, controlled live-model evaluation and real-device testing. Neither the observation journal nor the presentation checks establish emergent behavior, long-term recall accuracy or release readiness.
 
+## Evidence-guided investigation and hybrid NPC decisions — 2026-12-30
+
+A new browser-game candidate was merged into the development baseline. It extends evidence collection and proof-submission guidance, and introduces hybrid NPC crisis decisions based on character relationships and current game state. The engine remains responsible for validating outcomes. An earlier media-only change refreshed 33 assets and passed two targeted playback and character-media request checks.
+
+| Developer-reported validation of the gameplay candidate | Result |
+| --- | --- |
+| Python test suite | 1,752 passed, with 256 subordinate checks also passing |
+| Chrome presentation suite | 40 scene checks passed on rerun |
+| Evidence custody and submission | Passed, including three submission viewport sizes |
+| Simulated browser play | Passed at desktop and mobile viewport widths |
+
+The initial Python run encountered a local server permission restriction and was rerun using an isolated test server. One scene check missed dialogue presentation in an initial parallel run; both its individual rerun and the full 40-scene rerun passed on the same candidate. A framework deprecation warning remained. The development report records preservation of the canonical case data and existing proof conditions. Counts describe separate checks and must not be added together.
+
+These are developer-reported results, not independently reproduced measurements. Automated code review completed with unresolved findings; the milestone is not an independent QA pass, a security clearance or a release. Physical-device and paid-model retesting were not performed, and no production deployment is claimed. Next steps are review remediation, independent regression and controlled live-model and real-device evaluation.
+
 ## Live NPC recall failure analysis — 2026-12-05
 
 Earlier local-model acceptance testing distinguished successful transport from correct character memory. The initial run stopped at call 6 of a 50-call ceiling after a same-session recall failure. A separate 24-call diagnostic completed; exact recall changed from 0/6 to 5/6 between two question formulations, below the predefined 6/6 criterion. Multiple wording changes prevent attributing the difference to one factor. A formal retest stopped at call 38 of a 72-call ceiling after a combined recall and source-attribution failure.
