@@ -109,6 +109,8 @@ A new browser-game candidate was merged into the development baseline. It extend
 
 The initial Python run encountered a local server permission restriction and was rerun using an isolated test server. One scene check missed dialogue presentation in an initial parallel run; both its individual rerun and the full 40-scene rerun passed on the same candidate. A framework deprecation warning remained. The development report records preservation of the canonical case data and existing proof conditions. Counts describe separate checks and must not be added together.
 
+The same candidate also includes a deterministic proof-path regression simulation. It evaluates alternative investigation starting conditions and combinations of evidence availability, with assertions requiring at least one complete-proof route in each modeled starting category. Separate regression cases cover recovery of concealed evidence with and without direct observation. These checks are included in the reported Python suite above, not additional test totals. This is bounded, developer-reported offline verification: it does not establish that every simulated state is solvable, that every real player can discover a valid route, or that live NPC behavior preserves solvability.
+
 These are developer-reported results, not independently reproduced measurements. Automated code review completed with unresolved findings; the milestone is not an independent QA pass, a security clearance or a release. Physical-device and paid-model retesting were not performed, and no production deployment is claimed. Next steps are review remediation, independent regression and controlled live-model and real-device evaluation.
 
 ## Live NPC recall failure analysis — 2026-12-05
