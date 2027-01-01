@@ -6,6 +6,14 @@ The following evidence summarizes separate historical experiments. No fresh infe
 
 ## Live-model gameplay
 
+### Expanded 48-turn workload (December 31, 2026)
+
+Development reports record three GPT-backed playthroughs reaching endings in the expanded 48-turn game. A follow-up reports two completed sessions with 375 and 387 recorded model calls. These may overlap the three playthroughs and must not be counted as two additional completions. The observed workload motivated an increase to the default inference allowance; it does not demonstrate that the new allowance suffices for all strategies.
+
+The reports do not establish the exact live-play build or model identifier, generation settings, token totals, latency or cost for these sessions. No controlled comparison with the historical 36-turn Gemini sessions, independent reproduction, or inference rerun after the budget change is documented. No model-quality, autonomy, or release claim follows from completion alone.
+
+### Historical 36-turn workload
+
 Three developer-reported Gemini browser sessions completed 36 turns each on December 17–18, 2026.
 
 | Session | Model calls | Estimated cost | Actions | Mean / p95 action wait |

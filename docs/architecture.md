@@ -21,16 +21,16 @@ flowchart TD
 
 This is the logical architecture, combining integrated components and design targets. Model output is a proposal rather than authoritative state. Established case facts must remain protected; later events can evolve only within approved rules. Receiving information, believing it, recalling it and being authorized to disclose it are distinct operations.
 
-## Status as documented December 30, 2026
+## Status as documented December 31, 2026
 
 | Component | Integrated or tested | Remaining validation |
 | --- | --- | --- |
 | Deterministic engine | Case packages, bounded state transitions, evidence handling, session-scoped API; historical local HTTP QA | Independent rerun on latest browser baseline |
 | NPC cognition | Relationship-sensitive reactions, observation-aware and hybrid crisis decisions; deterministic prototype tests | Long-horizon live memory, persona and knowledge boundaries, autonomous behavior in controlled live sessions |
-| Browser runtime | Shared rules, interchangeable model backends and cinematic UI integrated | Real-device Safari, PWA, production deployment |
+| Browser runtime | Shared rules, interchangeable model backends and cinematic UI integrated; 48-turn game and ending collection added | Real-device Safari, PWA, production deployment |
 | Observer | Local diagnostic journal for new browser/CLI sessions | Full causal analysis, controlled replay/fork and emergent-event experiments |
 | Persistence | Isolated PostgreSQL 17 prototype: 9/9 tests, four diagnostic probes, conditional independent QA | Durable recovery and product integration |
-| Model runtime | Historical Gemini browser prototype; separate local Ollama experiments | Controlled cross-model comparison on a fixed current build |
+| Model runtime | Historical Gemini browser prototype, local Ollama experiments, and reported GPT-backed 48-turn completions motivating a revised inference budget | Controlled cross-model comparison on a fixed current build; independent verification of long-session behavior |
 
 No overall production-readiness or security assurance is claimed. The latest developer-reported regression and caveats are recorded in the [development log](development-log.md).
 

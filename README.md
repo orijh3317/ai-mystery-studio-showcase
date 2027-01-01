@@ -34,21 +34,23 @@ flowchart TB
 
 Conceptual component map, not a literal call graph. The model proposes dialogue and actions; the world engine validates and commits state changes. The Observer records diagnostic information without feeding it back into gameplay. Evaluation and replay include both implemented checks and research plans; see [implementation status](docs/architecture.md).
 
-## Current milestone — December 30, 2026
+## Current milestone — December 31, 2026
 
 | Area | Publicly documented status |
 | --- | --- |
-| Browser game and rule engine | Integrated development baseline; not deployed |
+| Browser game and rule engine | Integrated 48-turn gameplay, ending collection, revised timing and evidence interactions; not deployed |
 | NPC cognition | Relationship-aware reactions and hybrid decisions integrated; live-model autonomy remains unvalidated |
 | Observer | Model-independent local observation journal integrated; causal analysis and full replay evaluation remain research goals |
-| Regression | Developer-reported 1,752 Python checks passed (256 subordinate checks also passed); 40 Chrome scene checks passed on rerun |
+| Regression | Developer-reported 1,782 Python tests passed on the latest candidate; browser checks included timing-sensitive reruns |
 | Evidence and recovery | Bounded proof-path, evidence custody and simulated fault-recovery checks; included in existing regression totals |
 
-The latest candidate had unresolved automated code-review findings. Independent runtime QA, real-device testing and paid-model retesting remain open. The test counts describe distinct scopes and must not be added together. See the [development log](docs/development-log.md) for exact historical checkpoints and limitations.
+Automated review was incomplete or had unresolved findings across the milestone. Independent runtime QA, physical-device checks and controlled live-model validation of the final build remain open. Test totals from different snapshots are not additive. See the [development log](docs/development-log.md) for validation scope and limitations.
 
 ## Selected model evaluation evidence
 
 ### Extended live-model sessions
+
+December 31 development reports record three GPT-backed playthroughs reaching endings in the expanded 48-turn game. A follow-up reports two completed sessions with 375 and 387 recorded model calls, motivating a revised inference budget; overlap with the three sessions is unconfirmed. The exact live build and model configuration are not established. This is not a controlled benchmark or independent QA.
 
 A separate Gemini browser prototype completed three 36-turn sessions on December 17–18.
 

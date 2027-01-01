@@ -2,15 +2,15 @@
 
 [Home](../README.md) · [Development log](development-log.md)
 
-Status reflects the public evidence through December 30, 2026. This is a plan, not a release date commitment.
+Status reflects the public evidence through December 31, 2026. This is a plan, not a release date commitment.
 
 | Workstream | Current evidence | Next milestone |
 | --- | --- | --- |
-| Integrated browser game and case engine | Development baseline merged; developer regression and bounded proof-path checks | Resolve outstanding review findings; independently rerun fixed baseline |
+| Integrated browser game and case engine | 48-turn gameplay and ending collection merged; developer regression and bounded proof-path checks | Resolve outstanding review findings; independently rerun fixed baseline |
 | NPC memory and persona | Small live pilots and deterministic mock QA; acceptance failure recorded | Controlled long-horizon recall, source attribution and knowledge-boundary evaluation |
 | NPC autonomous interactions | Integrated relationship-aware/hybrid decisions; offline cognition prototypes | Controlled live sessions, committed-event measures and emergent-event controls |
 | Observability | Model-independent diagnostic journal integrated | Spoiler-free demonstration, causal analysis and replay/fork evaluation |
-| Model runtime | Historical live Gemini sessions and local experiments | Fixed-build cross-model benchmarks with consistent settings, token/cost/latency reporting |
+| Model runtime | Historical live Gemini sessions, local experiments and reported GPT-backed 48-turn completions; revised inference budget | Fixed-build cross-model benchmarks with consistent settings, token/cost/latency reporting and budget validation |
 | Persistence and recovery | Isolated database prototype; mock fault recovery | Independent fault injection, live-provider recovery and durable persistence integration |
 | Product readiness | Browser emulation checks | Physical devices, PWA, media rights and release validation |
 
